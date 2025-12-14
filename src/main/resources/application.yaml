@@ -1,0 +1,22 @@
+debug: true
+spring:
+  application:
+    name: homework1
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/test?useSSL=false
+    username: root
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
