@@ -33,7 +33,7 @@ class Homework1ApplicationTests {
 	}
 
     @Test
-    void testMyFeatures() {
+    void testMyStudent() {
         professorService.createData();
 
         Professor p = professorRepository
@@ -56,5 +56,4 @@ class Homework1ApplicationTests {
                 admissionRecordRepository.findByStudentId(1L).orElseThrow();
         System.out.println("record "+record);
     }
-
 }
