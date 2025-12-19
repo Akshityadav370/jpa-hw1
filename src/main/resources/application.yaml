@@ -1,4 +1,7 @@
 debug: true
+currencyService:
+  base:
+    url: https://api.freecurrencyapi.com/v1/latest?apikey=fca_live_O2XcqDbqWWKm2q19A3kJQ7a4wH6k22mgSnrI7xge
 spring:
   application:
     name: homework1
