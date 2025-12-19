@@ -2,6 +2,8 @@ package com.learn_jpa.homework1.service;
 
 import com.learn_jpa.homework1.dto.currency.CurrencyResponseDto;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
@@ -14,8 +16,13 @@ import java.util.Map;
 public class CurrencyService {
     private final RestClient restClient;
 
+    Logger log = LoggerFactory.getLogger(CurrencyService.class);
+
     public CurrencyResponseDto convertCurrency(String base, String toConvert, Integer units) {
+        log.trace("Getting the converted currency");
+
         try {
+            log.info("Attempting the rest client call");
             CurrencyResponseDto result = restClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .queryParam("base_currency", base)
@@ -32,9 +39,11 @@ public class CurrencyService {
             CurrencyResponseDto newRes =
                     new CurrencyResponseDto(Map.of("INR", converted));
             System.out.println("Currency response:"+ result);
+            log.debug("Successfully retrieved data");
+            log.trace("Information from the api:{}", result.data());
             return newRes;
         } catch (Exception e) {
-            System.out.println("Exception from currency "+e);
+            log.error("Exception in convertCurrency", e);
             throw new RuntimeException(e);
         }
     }
